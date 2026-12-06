@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>拼豆图纸生成器</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>拼豆图纸生成器</h1>
+    <p class="sub">5×5 分组 · MARD 豆号 · 多品牌对照</p>
+  </div>
+  <span id="status" class="dot" title="服务状态"></span>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1 · 选素材</h2>
+    <div class="tabs">
+      <button class="tab active" data-tab="preset">预设网格</button>
+      <button class="tab" data-tab="upload">上传图片</button>
+    </div>
+
+    <div id="pane-preset" class="pane">
+      <div id="presets" class="presets"><p class="hint">加载中…</p></div>
+    </div>
+
+    <div id="pane-upload" class="pane hidden">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" hidden>
+        <span id="dropText">点这里选图，或把图拖进来</span>
+      </label>
+      <img id="uploadPreview" class="upload-preview hidden" alt="预览">
+      <p class="hint">支持 png / jpg / webp，≤8MB。透明底会保留，白底会自动抠掉。</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · 参数</h2>
+    <div class="grid2">
+      <label>尺寸
+        <input id="size" type="text" value="100" placeholder="100 或 100x80" inputmode="numeric">
+      </label>
+      <label>品牌
+        <select id="brand"></select>
+      </label>
+      <label>颜色数
+        <input id="colors" type="range" min="4" max="20" value="12">
+        <output id="colorsOut">12</output>
+      </label>
+      <label>贴合
+        <select id="fit">
+          <option value="contain">完整放入</option>
+          <option value="cover">裁切填满</option>
+          <option value="stretch">拉伸</option>
+        </select>
+      </label>
+      <label>格子像素
+        <input id="cell" type="number" value="0" min="0" max="64" step="2">
+      </label>
+      <label>分块
+        <select id="tile">
+          <option value="0">不分块</option>
+          <option value="50" selected>2×2（每块 50）</option>
+          <option value="34">3×3（每块 34）</option>
+          <option value="100">整版（每块 100）</option>
+        </select>
+      </label>
+    </div>
+    <label class="title-row">标题
+      <input id="title" type="text" value="拼豆图纸" maxlength="40">
+    </label>
+    <button id="go" class="primary">生成图纸</button>
+  </section>
+
+  <section id="result" class="card hidden">
+    <h2>3 · 结果</h2>
+    <div id="meta" class="meta"></div>
+    <a id="previewLink" target="_blank"><img id="preview" class="preview" alt="成品预览"></a>
+    <div id="downloads" class="downloads"></div>
+    <h3>色号表</h3>
+    <div id="colors" class="colors"></div>
+    <div id="tilesWrap" class="hidden">
+      <h3>分块图纸</h3>
+      <div id="tiles" class="tiles"></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

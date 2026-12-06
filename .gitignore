@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 生成物（图纸/CSV/预览，随时可重跑）
+pindou/out/*
+!pindou/out/.gitkeep
+
+# 验证截图
+_test/
+
+# 手机快照的解包副本（与 pindou/ 重复，原始 tgz 保留）
+_original/all/
+_original/pindou/
+
+# 系统垃圾
+Thumbs.db
+desktop.ini
+.DS_Store
