@@ -19,3 +19,11 @@ _original/pindou/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Android 构建产物与本机配置
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+dist/
+*.keystore

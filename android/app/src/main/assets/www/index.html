@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拼豆图纸</title>
+<style>
+  body{margin:0;padding:24px;font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1d2129}
+  h1{font-size:22px;margin:0 0 8px}
+  .card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px;margin-top:16px}
+  button{font:inherit;padding:12px 18px;border-radius:10px;border:0;background:#e0455f;color:#fff}
+  code{word-break:break-all;font-size:12px;color:#6b7280}
+</style>
+</head>
+<body>
+  <h1>拼豆图纸</h1>
+  <div>安卓版骨架 · v1.2.0</div>
+
+  <div class="card">
+    <button id="probe">自检：JS 能不能跑</button>
+    <p id="out">点一下按钮</p>
+  </div>
+
+  <div class="card">
+    <code id="ua"></code>
+  </div>
+
+<script>
+  document.getElementById('ua').textContent = navigator.userAgent;
+  document.getElementById('probe').addEventListener('click', function () {
+    var cv = document.createElement('canvas');
+    var ok = !!(cv.getContext && cv.getContext('2d'));
+    document.getElementById('out').textContent =
+      'JS 正常；canvas 2d ' + (ok ? '可用' : '不可用') +
+      '；设备像素比 ' + window.devicePixelRatio +
+      '；视口 ' + window.innerWidth + '×' + window.innerHeight;
+  });
+</script>
+</body>
+</html>
