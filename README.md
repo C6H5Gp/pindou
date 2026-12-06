@@ -17,6 +17,7 @@ F:\拼豆图案生成\
 │  ├─ README.md       原版说明（网格规则、产物清单、色号口径）
 │  └─ run_web.sh      网页启动脚本（Linux/macOS）
 ├─ index.html         零依赖单页版（图片→豆格、通用 48/24 色、PNG/CSV/JSON）
+├─ android\           安卓 App（WebView + JS 移植，离线 APK，见 android\README.md）
 ├─ _test\             验证截图
 └─ _original\         从手机拉回来的原始快照（tgz）
 ```
@@ -53,6 +54,19 @@ python -m pindou.web --host 0.0.0.0 --port 8765
 | Tailscale（手机在外网） | http://100.64.0.2:8765/ |
 
 接口：`/api/health`、`/api/presets`、`/api/brands`、`/api/palette?brand=`、`POST /api/generate`、`/files/<job>/<file>`。
+
+## 安卓 App（2026-12-06）
+
+`android\` 里是同一套算法的 JS 移植 + WebView 壳，打包成离线 APK：装到手机上直接出图纸，不用开电脑、不用连服务。
+
+```powershell
+cd F:\拼豆图案生成\android
+.\build-apk.ps1 -Install -Device 100.64.0.4:5555
+```
+
+能力与 Python 版对齐（预设、尺寸缩放、图片转网格、图纸/成品/预览/CSV/TXT/JSON、分块导出），色卡与预设直接引用 `pindou\` 下的同一份文件。
+与 Python 版的对拍结论：10 张预设的网格摘要与成品图像素哈希完全一致；真机保存的 CSV/TXT 与 Python 产物逐字节相同；图片转网格本次实测也完全一致（838 颗 / 8 色 / digest `270a772f`）。
+差异：图纸排版由 canvas 重画，字体度量不同，非逐像素相同。
 
 ## 恢复与验证记录（2026-12-06）
 

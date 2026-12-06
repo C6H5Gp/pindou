@@ -158,14 +158,25 @@
     return result;
   }
 
+  // Android WebView 里 file:// 页面不能 fetch，优先走 Pindou.read 桥；桌面调试回退 fetch
+  function readText(name) {
+    if (typeof window !== 'undefined' && window.Pindou && window.Pindou.read) {
+      var s = window.Pindou.read(name);
+      if (s !== null && s !== undefined) return Promise.resolve(s);
+    }
+    return fetch(name).then(function (r) {
+      if (!r.ok) throw new Error('加载失败: ' + name);
+      return r.text();
+    });
+  }
+
   // 浏览器里从 assets 根加载全部色卡；Node 侧直接用 setData 注入
   function loadAll(baseUrl) {
     baseUrl = baseUrl || '';
     return Promise.all(BRANDS.map(function (name) {
-      return fetch(baseUrl + BRAND_FILES[name]).then(function (r) {
-        if (!r.ok) throw new Error('色卡加载失败: ' + BRAND_FILES[name]);
-        return r.json();
-      }).then(function (json) { setData(name, json); });
+      return readText(baseUrl + BRAND_FILES[name]).then(function (text) {
+        setData(name, JSON.parse(text));
+      });
     }));
   }
 
@@ -181,6 +192,7 @@
     setData: setData,
     brand: brand,
     crossRef: crossRef,
+    readText: readText,
     loadAll: loadAll
   };
 });

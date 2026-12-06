@@ -4,37 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>拼豆图纸</title>
-<style>
-  body{margin:0;padding:24px;font:16px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1d2129}
-  h1{font-size:22px;margin:0 0 8px}
-  .card{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:16px;margin-top:16px}
-  button{font:inherit;padding:12px 18px;border-radius:10px;border:0;background:#e0455f;color:#fff}
-  code{word-break:break-all;font-size:12px;color:#6b7280}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<header>
   <h1>拼豆图纸</h1>
-  <div>安卓版骨架 · v1.2.0</div>
+  <div class="sub">5×5 分组 · MARD 豆号 · 五品牌对照 · 离线可用</div>
+</header>
 
-  <div class="card">
-    <button id="probe">自检：JS 能不能跑</button>
-    <p id="out">点一下按钮</p>
+<div class="card">
+  <div class="tabs">
+    <div class="tab active" data-tab="preset">预设网格</div>
+    <div class="tab" data-tab="upload">上传图片</div>
   </div>
 
-  <div class="card">
-    <code id="ua"></code>
+  <div id="pane-preset">
+    <div class="presets" id="presets"></div>
   </div>
 
-<script>
-  document.getElementById('ua').textContent = navigator.userAgent;
-  document.getElementById('probe').addEventListener('click', function () {
-    var cv = document.createElement('canvas');
-    var ok = !!(cv.getContext && cv.getContext('2d'));
-    document.getElementById('out').textContent =
-      'JS 正常；canvas 2d ' + (ok ? '可用' : '不可用') +
-      '；设备像素比 ' + window.devicePixelRatio +
-      '；视口 ' + window.innerWidth + '×' + window.innerHeight;
-  });
-</script>
+  <div id="pane-upload" style="display:none">
+    <label class="upload" for="file">
+      点这里从相册选一张图<br><b>选好后会自动转成初稿</b>
+      <input type="file" id="file" accept="image/*">
+    </label>
+    <div class="sub" id="fileInfo" style="margin-top:8px"></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <div class="field">
+      <label for="size">尺寸（宽x高，留空用原始）</label>
+      <input type="text" id="size" placeholder="50x50" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label for="brand">色号品牌</label>
+      <select id="brand"></select>
+    </div>
+  </div>
+
+  <div class="field" id="colorsField">
+    <label for="colors">颜色数 <span id="colorsOut">10</span></label>
+    <input type="range" id="colors" min="2" max="30" value="10">
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="fit">贴合方式</label>
+      <select id="fit">
+        <option value="contain">完整放入</option>
+        <option value="cover">填满裁切</option>
+        <option value="stretch">拉伸铺满</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="cell">格子像素（0=自动）</label>
+      <input type="number" id="cell" value="0" min="0" max="60">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="field">
+      <label for="board">拼豆板分格（0=不画）</label>
+      <input type="number" id="board" value="0" min="0" max="100">
+    </div>
+    <div class="field">
+      <label for="tile">分块导出（每块格数，0=不分）</label>
+      <input type="number" id="tile" value="0" min="0" max="100">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="title">标题</label>
+    <input type="text" id="title" value="拼豆图纸" maxlength="40">
+  </div>
+</div>
+
+<div class="card result" id="result">
+  <div class="shots" id="shots"></div>
+  <div class="sub" id="summary" style="margin:8px 0 6px"></div>
+  <table id="codes"></table>
+</div>
+
+<div class="go">
+  <button class="ghost" id="save" disabled>保存文件</button>
+  <button class="primary" id="go">生成图纸</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="core/sha256.js"></script>
+<script src="core/palette.js"></script>
+<script src="core/grid.js"></script>
+<script src="core/resize.js"></script>
+<script src="core/fromimage.js"></script>
+<script src="core/render.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

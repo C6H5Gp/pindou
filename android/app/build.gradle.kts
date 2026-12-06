@@ -29,4 +29,11 @@ android {
     }
 
     buildToolsVersion = "35.0.0"
+
+    // 色卡与预设不复制，直接引用 Python 工程的同一份文件（APK 内落在 assets 根）
+    sourceSets["main"].assets.srcDirs(
+        "src/main/assets",
+        "../../pindou/pindou/data",
+        "../../pindou/presets"
+    )
 }
